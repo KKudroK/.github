@@ -1,11 +1,15 @@
 <h1 align="center">컨테이너 환경의 침해사고 분석을 위한<br>메모리 포렌식 기반 실행 문맥 재구성</h1>
 
+<br>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KKudroK/.github/main/profile/assets/kkudrok-logo-dark.png">
     <img src="https://raw.githubusercontent.com/KKudroK/.github/main/profile/assets/kkudrok-logo.png" alt="KKudroK" width="520">
   </picture>
 </p>
+
+<br>
 
 <p align="center">
   KKudroK은 Docker·Kubernetes 컨테이너에서 일어난 침해사고를 메모리로 조사합니다.<br>
@@ -28,7 +32,7 @@
 ## 🧰 도구
 
 <p align="center">
-  Pod·노드 메모리 &nbsp;→&nbsp; <b>kubeDump</b> 수집 &nbsp;→&nbsp; <b>KKrow</b> 분석 &nbsp;→&nbsp; CLI · AI 조사 · 웹 대시보드
+  Pod·노드 메모리 &nbsp;→&nbsp; <b>kubeDump</b> 수집 &nbsp;→&nbsp; <b>KKrow</b> 분석 &nbsp;→&nbsp; CLI · AI · 웹 대시보드
 </p>
 
 <br>
@@ -44,18 +48,18 @@
 
 <p align="center"><b>K8s 메모리 포렌식을 위한 프로세스 메모리·노드 커널 메모리 수집 도구</b></p>
 
-실행 파일 하나(`kubedump`)로 지정한 Pod의 프로세스 메모리, 노드 커널 메모리, 또는 둘을 함께 수집합니다. 필요한 커널 페이지만 골라 담아 운영 중인 노드의 부담을 줄였습니다.
+실행 파일 하나(`kubedump`)로 지정한 Pod의 프로세스 메모리, 노드 커널 메모리, 또는 둘을 함께 수집합니다.<br>
+필요한 커널 페이지만 골라 담아 운영 중인 노드의 부담을 줄였습니다.
 
 - **PodDump** — Pod UID 하나로 프로세스별 ELF Core와 manifest 생성 (Pod 최대 4개 동시)
 - **KernelDump** — 커널 모듈 없이 고른 물리 메모리를 LiME 이미지로 저장
-- 수집 결과는 `run.json` 하나에 정리
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/KKudroK/.github/main/profile/assets/kubedump-architecture.png" alt="kubeDump 아키텍처: 중앙 실행부가 PodDump와 KernelDump를 실행하고 결과를 run.json에 모음" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/KKudroK/kubeDump">kubeDump →</a> &nbsp;·&nbsp; <a href="https://github.com/KKudroK/PodDump">PodDump →</a> &nbsp;·&nbsp; <a href="https://github.com/KKudroK/KernelDump">KernelDump →</a>
+  <a href="https://github.com/KKudroK/kubeDump">kubeDump</a> &nbsp;·&nbsp; <a href="https://github.com/KKudroK/PodDump">PodDump</a> &nbsp;·&nbsp; <a href="https://github.com/KKudroK/KernelDump">KernelDump</a>
 </p>
 
 <br>
@@ -90,16 +94,12 @@ kubeDump로 모은 Pod 프로세스 메모리와 노드 커널 메모리를 `ana
 </p>
 
 <p align="center">
-  <a href="https://github.com/KKudroK/KKrow">KKrow →</a> &nbsp;·&nbsp; <a href="https://github.com/KKudroK/KKrow-Dashboard">KKrow-Dashboard →</a>
+  <a href="https://github.com/KKudroK/KKrow">KKrow</a> &nbsp;·&nbsp; <a href="https://github.com/KKudroK/KKrow-Dashboard">KKrow-Dashboard</a>
 </p>
 
 ---
 
 ## 🧩 Volatility 플러그인
-
-<p align="center">
-  Volatility 3에서 컨테이너를 들여다보는 플러그인 2종 — 쓰던 Volatility 3에 <code>-p</code>로 붙여 바로 씁니다.
-</p>
 
 <br>
 
@@ -127,7 +127,7 @@ vol --offline -p . -s SYMBOLS -f MEMORY linux.docker.Docker --ps
 ```
 
 <p align="center">
-  📄 플러그인 개선 및 논문 투고 &nbsp;·&nbsp; <a href="https://github.com/KKudroK/docker-memory-analyzer">docker-memory-analyzer →</a>
+  📄 플러그인 개선 및 논문 투고 &nbsp;·&nbsp; <a href="https://github.com/KKudroK/docker-memory-analyzer">docker-memory-analyzer</a>
 </p>
 
 <br>
@@ -157,7 +157,7 @@ vol --offline -p ./plugins -s "$ISF" -f "$DUMP" volatility-k8s --get-pods
 ```
 
 <p align="center">
-  <a href="https://github.com/KKudroK/volatility-K8s">volatility-k8s →</a>
+  <a href="https://github.com/KKudroK/volatility-K8s">volatility-k8s</a>
 </p>
 
 ---
